@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 468" width="720" height="468" role="img" aria-label="KEAR external-attention pipeline and CommonsenseQA accuracy chart">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#103cc7"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#505567"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="720" height="468" rx="10" fill="#fdfcfb"/>
+  <rect x="0.75" y="0.75" width="718.5" height="466.5" rx="9.25" fill="none" stroke="#e2dfd8" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="27" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="#505567">BUET CSE · UNDERGRADUATE RESEARCH</text>
+  <text x="28" y="49" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#0a132d">KEAR: Knowledgeable External Attention for CommonsenseQA</text>
+  <line x1="28" y1="62" x2="692" y2="62" stroke="#dcd8cf" stroke-width="1"/>
+
+  <!-- Vertical Panel Divider -->
+  <line x1="446" y1="78" x2="446" y2="442" stroke="#e6e2da" stroke-width="1"/>
+
+  <!-- LEFT PANEL: PIPELINE -->
+  <text x="28" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#0a132d">External-Attention Pipeline</text>
+
+  <!-- Input X -->
+  <rect x="28" y="104" width="402" height="44" rx="6" fill="#eef3fc" stroke="#103cc7" stroke-opacity="0.4" stroke-width="1.2"/>
+  <text x="229" y="123" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0a132d">Question &amp; 5 Answer Choices (X)</text>
+  <text x="229" y="138" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9.5" fill="#505567">BERT tokenizer · CommonsenseQA multiple-choice input</text>
+
+  <!-- Retrieval label -->
+  <text x="229" y="164" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="8.8" font-weight="600" letter-spacing="0.9" fill="#7d6436">EXTERNAL KNOWLEDGE RETRIEVAL</text>
+
+  <!-- 3 Knowledge Sources -->
+  <rect x="28" y="174" width="124" height="58" rx="6" fill="#f7f3ea" stroke="#a68a56" stroke-opacity="0.45" stroke-width="1.1"/>
+  <text x="90" y="195" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#0a132d">ConceptNet KG</text>
+  <text x="90" y="210" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9.2" fill="#505567">Relation triples</text>
+  <text x="90" y="222" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="8.8" fill="#6b7080">filtered by weight</text>
+
+  <rect x="167" y="174" width="124" height="58" rx="6" fill="#f7f3ea" stroke="#a68a56" stroke-opacity="0.45" stroke-width="1.1"/>
+  <text x="229" y="195" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#0a132d">Wiktionary</text>
+  <text x="229" y="210" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9.2" fill="#505567">Lexical definitions</text>
+  <text x="229" y="222" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="8.8" fill="#6b7080">Q &amp; A key concepts</text>
+
+  <rect x="306" y="174" width="124" height="58" rx="6" fill="#f7f3ea" stroke="#a68a56" stroke-opacity="0.45" stroke-width="1.1"/>
+  <text x="368" y="195" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#0a132d">CSQA Train Data</text>
+  <text x="368" y="210" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9.2" fill="#505567">Related Q&amp;A pairs</text>
+  <text x="368" y="222" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="8.8" fill="#6b7080">analogous examples</text>
+
+  <!-- Arrows from 3 sources to K -->
+  <line x1="90" y1="232" x2="90" y2="249" stroke="#505567" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+  <line x1="229" y1="232" x2="229" y2="249" stroke="#505567" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+  <line x1="368" y1="232" x2="368" y2="249" stroke="#505567" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+
+  <!-- External Knowledge Tokens K -->
+  <rect x="28" y="252" width="402" height="32" rx="6" fill="#f7f3ea" stroke="#a68a56" stroke-opacity="0.55" stroke-width="1.1"/>
+  <text x="229" y="272" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.8" font-weight="600" fill="#0a132d">Retrieved Knowledge Tokens  (K)</text>
+
+  <!-- Arrow down to Concatenation -->
+  <line x1="229" y1="284" x2="229" y2="303" stroke="#103cc7" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+
+  <!-- Concatenated Sequence -->
+  <rect x="28" y="306" width="402" height="38" rx="6" fill="#0a132d"/>
+  <text x="229" y="323" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#ffffff">Input-Level Concatenation:  H&#x2080; = [X ; K]</text>
+  <text x="229" y="337" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9" fill="#c7d5f5">Scaled dot-product self &amp; external attention · Zero added parameters</text>
+
+  <!-- Arrow down to ELECTRA -->
+  <line x1="156" y1="344" x2="156" y2="361" stroke="#103cc7" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+
+  <!-- ELECTRA-base -->
+  <rect x="28" y="364" width="256" height="46" rx="6" fill="#ffffff" stroke="#103cc7" stroke-width="1.5"/>
+  <text x="156" y="384" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0a132d">ELECTRA-base (110M)</text>
+  <text x="156" y="399" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9.5" fill="#505567">Discriminator · AdamW · 10 epochs</text>
+
+  <!-- Arrow right to Output -->
+  <line x1="284" y1="387" x2="303" y2="387" stroke="#103cc7" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Output P(c|q) -->
+  <rect x="306" y="364" width="124" height="46" rx="6" fill="#103cc7"/>
+  <text x="368" y="384" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#ffffff">P(c&#x1D62; | q)</text>
+  <text x="368" y="399" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9.2" fill="#dce7ff">Top-scoring choice</text>
+
+  <!-- Left Footer -->
+  <text x="28" y="436" font-family="Inter, -apple-system, sans-serif" font-size="9.5" fill="#505567">Trained on a single GPU (batch size ≤ 48) · Evaluates 5-way CommonsenseQA</text>
+
+  <!-- RIGHT PANEL: ACCURACY CHART -->
+  <text x="466" y="88" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0a132d">CommonsenseQA Accuracy</text>
+  <text x="466" y="104" font-family="Inter, -apple-system, sans-serif" font-size="9.5" fill="#505567">Dev set performance comparison (%)</text>
+
+  <!-- Gridlines (65% to 85%, 20% = 196px => 9.8px/%) -->
+  <g font-family="Inter, -apple-system, sans-serif" font-size="9" fill="#6b7080">
+    <line x1="496" y1="150" x2="688" y2="150" stroke="#e9e6df" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="490" y="153" text-anchor="end">85%</text>
+
+    <line x1="496" y1="199" x2="688" y2="199" stroke="#e9e6df" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="490" y="202" text-anchor="end">80%</text>
+
+    <line x1="496" y1="248" x2="688" y2="248" stroke="#e9e6df" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="490" y="251" text-anchor="end">75%</text>
+
+    <line x1="496" y1="297" x2="688" y2="297" stroke="#e9e6df" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="490" y="300" text-anchor="end">70%</text>
+
+    <line x1="496" y1="346" x2="688" y2="346" stroke="#b9b5ab" stroke-width="1.2"/>
+    <text x="490" y="349" text-anchor="end">65%</text>
+  </g>
+
+  <!-- Bar 1: GPT-3 175B = 73.0% (h=78.4, y=267.6) -->
+  <rect x="510" y="268" width="42" height="78" rx="4" fill="#c7ccd6"/>
+  <text x="531" y="260" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#505567">73.0%</text>
+  <text x="531" y="362" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#0a132d">GPT-3</text>
+  <text x="531" y="374" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="8.5" fill="#6b7080">175B (ft)</text>
+
+  <!-- Bar 2: ELECTRA-base = 75.0% (h=98, y=248) -->
+  <rect x="571" y="248" width="42" height="98" rx="4" fill="#7fa2ec"/>
+  <text x="592" y="240" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#2c4e9c">75.0%</text>
+  <text x="592" y="362" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#0a132d">ELECTRA</text>
+  <text x="592" y="374" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="8.5" fill="#6b7080">base 110M</text>
+
+  <!-- Bar 3: ELECTRA + KEAR = 79.19% (h=139.06, y=206.9) -->
+  <rect x="632" y="207" width="42" height="139" rx="4" fill="#103cc7"/>
+  <text x="653" y="199" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#103cc7">79.19%</text>
+  <text x="653" y="362" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#0a132d">ELECTRA</text>
+  <text x="653" y="374" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#103cc7">+ KEAR</text>
+
+  <!-- Gain badge -->
+  <rect x="625" y="167" width="56" height="20" rx="10" fill="#eef3fc" stroke="#103cc7" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="653" y="180" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="9.3" font-weight="700" fill="#103cc7">+4.19 pp</text>
+
+  <!-- Right Panel Note -->
+  <rect x="466" y="394" width="222" height="46" rx="6" fill="#f7f5f0"/>
+  <text x="476" y="411" font-family="Inter, -apple-system, sans-serif" font-size="9.2" font-weight="600" fill="#0a132d">Key Takeaway</text>
+  <text x="476" y="424" font-family="Inter, -apple-system, sans-serif" font-size="8.8" fill="#505567">110M ELECTRA + KEAR outperforms</text>
+  <text x="476" y="435" font-family="Inter, -apple-system, sans-serif" font-size="8.8" fill="#505567">fine-tuned 175B GPT-3 (y-axis starts at 65%).</text>
+</svg>
